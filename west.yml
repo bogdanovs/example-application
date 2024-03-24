@@ -8,6 +8,8 @@ manifest:
   remotes:
     - name: zephyrproject-rtos
       url-base: https://github.com/zephyrproject-rtos
+    - name: microchip
+      url-base: https://github.com/MicrochipTech
 
   projects:
     - name: zephyr
@@ -20,3 +22,9 @@ manifest:
           - cmsis      # required by the ARM port
           - hal_nordic # required by the custom_plank board (Nordic based)
           - hal_stm32  # required by the nucleo_f302r8 board (STM32 based)
+          - hal_atmel  # requiere dfor saml21
+    - name: cryptoauthlib
+      remote: microchip
+      revision: main
+      path: lib/cryptoauthlib
+

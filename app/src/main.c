@@ -1,14 +1,26 @@
-/*
- * Copyright (c) 2021 Nordic Semiconductor ASA
- * SPDX-License-Identifier: Apache-2.0
- */
-
 #include <zephyr/kernel.h>
 #include <zephyr/drivers/sensor.h>
 #include <app_version.h>
 
 #include <zephyr/logging/log.h>
+
+#define ATCA_I2C_IFACE
+#define ATECC608A
+
+#include "cryptoauthlib.h"
+
 LOG_MODULE_REGISTER(main, CONFIG_APP_LOG_LEVEL);
+
+ATCAIfaceCfg cfg_ateccx08a_i2c_default = {
+	.iface_type = ATCA_I2C_IFACE,
+	.devtype = ATECC508A,
+	.atcai2c.slave_address = 0xC0,
+	.atcai2c.bus = 2,
+	.atcai2c.baud = 400000,
+	//.atcai2c.baud = 100000,
+	.wake_delay = 800,
+	.rx_retries = 20
+};
 
 int main(void)
 {
